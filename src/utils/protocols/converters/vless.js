@@ -124,6 +124,9 @@ export function convertVlessToUrl(proxy) {
                 if (proxy['reality-opts']['spider-x']) {
                     params.set('spx', proxy['reality-opts']['spider-x']);
                 }
+                if (proxy['reality-opts']['support-x25519mlkem768'] !== undefined) {
+                    params.set('support-x25519mlkem768', String(proxy['reality-opts']['support-x25519mlkem768']));
+                }
             }
             // Reality SNI
             if (proxy.servername || proxy.sni) {
