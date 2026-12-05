@@ -123,6 +123,9 @@ export function convertClashProxyToUrl(proxy) {
                 if (realityOpts['public-key']) params.push(`pbk=${encodeURIComponent(realityOpts['public-key'])}`);
                 if (realityOpts['short-id']) params.push(`sid=${encodeURIComponent(realityOpts['short-id'])}`);
                 if (realityOpts['spider-x']) params.push(`spx=${encodeURIComponent(realityOpts['spider-x'])}`);
+                if (realityOpts['support-x25519mlkem768'] !== undefined) {
+                    params.push(`support-x25519mlkem768=${realityOpts['support-x25519mlkem768']}`);
+                }
             } else if (proxy.tls) {
                 params.push('security=tls');
             }
