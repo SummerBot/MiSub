@@ -1,0 +1,28 @@
+name: MiSub Baseline CI
+
+on:
+  push:
+    branches:
+      - ci/baseline-v264
+
+permissions:
+  contents: read
+
+jobs:
+  baseline-test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run baseline unit tests
+        run: npm run test:run
+      - name: Build baseline
+        if: always()
+        run: npm run build
